@@ -34,7 +34,7 @@ function singleBfsHelper<T extends Primitive>(
       return currentNode;
     }
 
-    visited.add(node);
+    visited.add(currentNode);
 
     for (const adjacent of currentNode.adjacents.values()) {
       if (!visited.has(adjacent)) {
