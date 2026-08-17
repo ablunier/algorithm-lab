@@ -1,10 +1,7 @@
 import type { Primitive } from "../../types.ts";
 
-export type GraphNodeStatus = "visited" | "unvisited";
-
 export class GraphNode<T extends Primitive> {
   value: T | null = null;
-  status: GraphNodeStatus = "unvisited";
   adjacents: Map<T, GraphNode<T>> = new Map();
 
   public constructor(value: T, adjacents: Map<T, GraphNode<T>> | null) {
