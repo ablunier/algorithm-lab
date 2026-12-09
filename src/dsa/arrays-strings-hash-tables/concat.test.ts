@@ -1,7 +1,7 @@
-import { assertEquals } from "@std/assert";
+import { expect, test } from "bun:test";
 import { Concat } from "./concat.ts";
 
-Deno.test("concat", () => {
+test("concat", () => {
   const words = [
     "the",
     "quick",
@@ -16,6 +16,6 @@ Deno.test("concat", () => {
 
   const sentence = "the quick brown fox jumps over the lazy dog";
 
-  assertEquals(Concat.naive(words, " "), sentence);
-  assertEquals(Concat.pushAndJoin(words, " "), sentence);
+  expect(Concat.naive(words, " ")).toEqual(sentence);
+  expect(Concat.pushAndJoin(words, " ")).toEqual(sentence);
 });

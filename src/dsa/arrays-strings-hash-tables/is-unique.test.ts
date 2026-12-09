@@ -1,16 +1,16 @@
-import { assertEquals } from "@std/assert";
+import { expect, test } from "bun:test";
 import { IsUnique } from "./is-unique.ts";
 
-Deno.test("is unique", () => {
-  assertEquals(IsUnique.bruteForce("abcde"), true);
-  assertEquals(IsUnique.bruteForce("aAbBcCdDeE"), true);
-  assertEquals(IsUnique.bruteForce("abcded"), false);
+test("is unique", () => {
+  expect(IsUnique.bruteForce("abcde")).toEqual(true);
+  expect(IsUnique.bruteForce("aAbBcCdDeE")).toEqual(true);
+  expect(IsUnique.bruteForce("abcded")).toEqual(false);
 
-  assertEquals(IsUnique.sortThenScan("abcde"), true);
-  assertEquals(IsUnique.sortThenScan("aAbBcCdDeE"), true);
-  assertEquals(IsUnique.sortThenScan("abcded"), false);
+  expect(IsUnique.sortThenScan("abcde")).toEqual(true);
+  expect(IsUnique.sortThenScan("aAbBcCdDeE")).toEqual(true);
+  expect(IsUnique.sortThenScan("abcded")).toEqual(false);
 
-  assertEquals(IsUnique.hashSet("abcde"), true);
-  assertEquals(IsUnique.hashSet("aAbBcCdDeE"), true);
-  assertEquals(IsUnique.hashSet("abcded"), false);
+  expect(IsUnique.hashSet("abcde")).toEqual(true);
+  expect(IsUnique.hashSet("aAbBcCdDeE")).toEqual(true);
+  expect(IsUnique.hashSet("abcded")).toEqual(false);
 });
