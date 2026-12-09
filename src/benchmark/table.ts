@@ -7,8 +7,8 @@ function formatSize(n: number): string {
   return n >= 1_000_000
     ? `${n / 1_000_000}M`
     : n >= 1_000
-    ? `${n / 1_000}K`
-    : `${n}`;
+      ? `${n / 1_000}K`
+      : `${n}`;
 }
 
 function formatResult(result: BenchmarkResult): string {
@@ -54,10 +54,7 @@ export function createTableRenderer(
       ];
     });
 
-    const table = new Table()
-      .header(header)
-      .body(rows)
-      .border();
+    const table = new Table().header(header).body(rows).border();
 
     const bold = (s: string) => `\x1b[1m${s}\x1b[0m`;
     const heading = `\n${bold(title)}\n${bold("─".repeat(title.length))}`;

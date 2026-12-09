@@ -16,12 +16,18 @@ const algorithmLab = new Command()
   .description("Playground to explore algorithms benchmarking")
   .action(async () => {
     const formatCategory = (cat: string) =>
-      cat.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+      cat
+        .split("-")
+        .map((w) => w[0].toUpperCase() + w.slice(1))
+        .join(" ");
 
-    const options: (ReturnType<typeof Checkbox.separator> | {
-      name: string;
-      value: string;
-    })[] = [];
+    const options: (
+      | ReturnType<typeof Checkbox.separator>
+      | {
+          name: string;
+          value: string;
+        }
+    )[] = [];
 
     let lastCategory = "";
 

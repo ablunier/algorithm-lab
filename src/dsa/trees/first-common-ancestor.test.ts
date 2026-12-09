@@ -11,7 +11,11 @@ test("first common ancestor", () => {
   root.left.right = new TreeNode<number>(3);
   root.left.left.left = new TreeNode<number>(8);
 
-  expect(fca.firstCommonAncestor(root, root.left.left.left, root.right)?.value).toEqual(4);
-  expect(fca.firstCommonAncestor(root, root.left.left, root.left.right)?.value).toEqual(5);
+  expect(
+    fca.firstCommonAncestor(root, root.left.left.left, root.right)?.value,
+  ).toEqual(4);
+  expect(
+    fca.firstCommonAncestor(root, root.left.left, root.left.right)?.value,
+  ).toEqual(5);
   expect(fca.firstCommonAncestor(root, root, root.right)).toEqual(null);
 });

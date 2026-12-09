@@ -4,7 +4,10 @@ import { variant } from "../../decorators.ts";
 
 export class MergeTwoSorted<T extends SortablePrimitive> {
   @variant({ name: "Brute force", bigO: { time: "O(n log n)", space: "O(n)" } })
-  public bruteForce(list1: ListNode<T> | null, list2: ListNode<T> | null): ListNode<T> {
+  public bruteForce(
+    list1: ListNode<T> | null,
+    list2: ListNode<T> | null,
+  ): ListNode<T> {
     const valuesToSort: T[] = [];
 
     while (list1 !== null) {

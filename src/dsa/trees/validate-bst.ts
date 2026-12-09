@@ -45,7 +45,9 @@ export class ValidateBST<T extends SortablePrimitive> {
       return false;
     }
 
-    return this.isValidBSTMinMax(root.left, min, root.value) &&
-      this.isValidBSTMinMax(root.right, root.value, max);
+    return (
+      this.isValidBSTMinMax(root.left, min, root.value) &&
+      this.isValidBSTMinMax(root.right, root.value, max)
+    );
   }
 }
