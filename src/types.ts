@@ -32,13 +32,7 @@ export type Index = Brand<number, "Index">;
 export type Comparator<T> = (a: T, b: T) => number;
 
 export type Primitive =
-  | string
-  | number
-  | bigint
-  | boolean
-  | symbol
-  | null
-  | undefined;
+  string | number | bigint | boolean | symbol | null | undefined;
 
 export type SortablePrimitive = string | number | bigint;
 

@@ -1,17 +1,17 @@
-import { assertEquals } from "@std/assert";
+import { expect, test } from "bun:test";
 import { StackMin } from "./stack-min.ts";
 
-Deno.test("stack min", () => {
+test("stack min", () => {
   const stack = new StackMin<number>();
 
-  assertEquals(stack.min(), null);
+  expect(stack.min()).toEqual(null);
 
   stack.push(3);
-  assertEquals(stack.min(), 3);
+  expect(stack.min()).toEqual(3);
 
   stack.push(2);
-  assertEquals(stack.min(), 2);
+  expect(stack.min()).toEqual(2);
 
   stack.pop();
-  assertEquals(stack.min(), 3);
+  expect(stack.min()).toEqual(3);
 });

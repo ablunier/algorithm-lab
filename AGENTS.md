@@ -2,35 +2,38 @@
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `deno task start` | Interactive benchmark CLI |
-| `deno task test` | Run all `**/*.test.ts` tests via `deno test src/` |
-| `deno check src/**/*.ts` | Type check only (no emit) |
-| `deno lint` | Lint (linting is enabled in VS Code via deno.lint) |
+| Command     | What it does                              |
+| ----------- | ----------------------------------------- |
+| `bun start` | Interactive benchmark CLI                 |
+| `bun test`  | Run all `**/*.test.ts` tests              |
+| `bun check` | Type check only (built into Bun, no emit) |
+| `bun fmt`   | Format (built into Bun, default style)    |
+| `bun lint`  | Lint via the `lint` script (oxlint)       |
 
-No CI pipeline, no formatter config, no codegen.
+No CI pipeline, no codegen. There are deliberately no `fmt` or `check` scripts: `bun fmt` runs a `package.json` script named `fmt` instead of the built-in when one exists, and a `check` script would likewise shadow the built-in. Do not add them. The `lint` script exists only because Bun 1.4.5's built-in `bun lint` fails (oven-sh/bun#47358); once fixed, delete the script.
 
 ## Architecture
 
 **Entrypoint:** `src/main.ts` — uses `@cliffy/command` + `@cliffy/prompt` for interactive selection.
 
 **Type system (`src/types.ts`):** Branded types encode invariants at the type level:
+
 - `SortedArray<T>` — guaranteed sorted order; `binarySearch` requires it
 - `Index` — validated via `asIndex()`
 - `unsafeCastSortedArray()` / `toSortedArray()` for creating/returning sorted arrays
 
-**Decorator metadata (`src/decorators.ts`):** Each algorithm method uses `@variant({ name, bigO })` to declare its identity. `variantMetas(ClassName)` reads back metadata via `Symbol.metadata`. Used to wire variant names/Big-O into the registry without duplication.
+**Decorator metadata (`src/decorators.ts`):** Each algorithm method uses `@variant({ name, bigO })` to declare its identity. `variantMetas(ClassName)` reads back metadata via `Symbol.metadata`. Bun 1.4.5 leaves `Symbol.metadata` undefined, so the module defines it at the top (before any decorated class); without it every `Problem` has zero variants. `src/registry.test.ts` guards this. Used to wire variant names/Big-O into the registry without duplication.
 
 **Registry (`src/registry.ts`):** Central file that imports all algorithm classes and assembles `Problem` objects. Adding a new algorithm = create class in `src/dsa/<category>/`, import in `registry.ts`, add to the registry array.
 
 **Algorithms live in `src/dsa/`** organized by category:
+
 - `search/`, `sort/`, `arrays-strings-hash-tables/`, `linked-lists/`, `stacks-queues/`, `trees/`
 - Each class has static methods, one per variant, decorated with `@variant`
 
 **`Node<T>` (`src/dsa/node.ts`):** Doubly-linked node (has both `prev` and `next`).
 
-**Test convention:** `**/*.test.ts` alongside implementation files, using `Deno.test()` + `@std/assert`.
+**Test convention:** `**/*.test.ts` alongside implementation files, using `bun:test` (`test`, `expect`). Use `node:` APIs, not `Bun.*`, outside tests. Dependencies (`@cliffy/*`) come from JSR via the `@jsr` registry in `.npmrc`.
 
 ## Benchmark system
 

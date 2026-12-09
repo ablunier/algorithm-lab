@@ -1,3 +1,4 @@
+import { test } from "bun:test";
 import { TreeNode } from "./node.ts";
 import { BinaryTreeTraversals } from "./binary-tree-traversals.ts";
 
@@ -10,7 +11,7 @@ import { BinaryTreeTraversals } from "./binary-tree-traversals.ts";
  *  /   /
  * 7   8
  */
-Deno.test("binary tree traversals", () => {
+test("binary tree traversals", () => {
   const root = new TreeNode<number>(1);
   root.left = new TreeNode<number>(2);
   root.right = new TreeNode<number>(3);

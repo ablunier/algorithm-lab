@@ -1,8 +1,8 @@
-import { assertEquals } from "@std/assert";
+import { expect, test } from "bun:test";
 import { AddTwoNumbers } from "./add-two-numbers.ts";
 import { ListNode } from "../node.ts";
 
-Deno.test("add two numbers", () => {
+test("add two numbers", () => {
   const addTwoNumbers = new AddTwoNumbers();
 
   const list1 = new ListNode<number>(1);
@@ -16,15 +16,15 @@ Deno.test("add two numbers", () => {
 
   const byConversionResult = addTwoNumbers.byConversion(list1, list2);
 
-  assertEquals(byConversionResult.value, 6);
-  assertEquals(byConversionResult.next?.value, 4);
-  assertEquals(byConversionResult.next?.next?.value, 2);
-  assertEquals(byConversionResult.next?.next?.next?.value, 7);
+  expect(byConversionResult.value).toEqual(6);
+  expect(byConversionResult.next?.value).toEqual(4);
+  expect(byConversionResult.next?.next?.value).toEqual(2);
+  expect(byConversionResult.next?.next?.next?.value).toEqual(7);
 
   const withCarryResult = addTwoNumbers.withCarry(list1, list2);
 
-  assertEquals(withCarryResult.value, 6);
-  assertEquals(withCarryResult.next?.value, 4);
-  assertEquals(withCarryResult.next?.next?.value, 2);
-  assertEquals(withCarryResult.next?.next?.next?.value, 7);
+  expect(withCarryResult.value).toEqual(6);
+  expect(withCarryResult.next?.value).toEqual(4);
+  expect(withCarryResult.next?.next?.value).toEqual(2);
+  expect(withCarryResult.next?.next?.next?.value).toEqual(7);
 });

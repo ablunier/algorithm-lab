@@ -1,3 +1,5 @@
+import { argv, exit } from "node:process";
+import { inspect } from "node:util";
 import { Command } from "@cliffy/command";
 import { Checkbox, Number as NumberPrompt } from "@cliffy/prompt";
 import {
@@ -14,12 +16,18 @@ const algorithmLab = new Command()
   .description("Playground to explore algorithms benchmarking")
   .action(async () => {
     const formatCategory = (cat: string) =>
-      cat.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+      cat
+        .split("-")
+        .map((w) => w[0].toUpperCase() + w.slice(1))
+        .join(" ");
 
-    const options: (ReturnType<typeof Checkbox.separator> | {
-      name: string;
-      value: string;
-    })[] = [];
+    const options: (
+      | ReturnType<typeof Checkbox.separator>
+      | {
+          name: string;
+          value: string;
+        }
+    )[] = [];
 
     let lastCategory = "";
 
@@ -89,8 +97,8 @@ const algorithmLab = new Command()
   });
 
 try {
-  await algorithmLab.parse(Deno.args);
+  await algorithmLab.parse(argv.slice(2));
 } catch (error) {
-  console.error(Deno.inspect(error, { colors: true }));
-  Deno.exit(1);
+  console.error(inspect(error, { colors: true }));
+  exit(1);
 }

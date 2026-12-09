@@ -1,4 +1,4 @@
-import { assertEquals } from "@std/assert";
+import { expect, test } from "bun:test";
 import { SwapNodesInPairs } from "./swap-nodes-in-pairs.ts";
 import { ListNode } from "../node.ts";
 
@@ -13,19 +13,19 @@ function buildList(): ListNode<number> {
 }
 
 function assertSwapped(result: ListNode<number> | null) {
-  assertEquals(result?.value, 2);
-  assertEquals(result?.next?.value, 1);
-  assertEquals(result?.next?.next?.value, 6);
-  assertEquals(result?.next?.next?.next?.value, 4);
-  assertEquals(result?.next?.next?.next?.next?.value, 8);
+  expect(result?.value).toEqual(2);
+  expect(result?.next?.value).toEqual(1);
+  expect(result?.next?.next?.value).toEqual(6);
+  expect(result?.next?.next?.next?.value).toEqual(4);
+  expect(result?.next?.next?.next?.next?.value).toEqual(8);
 }
 
 const swap = new SwapNodesInPairs<number>();
 
-Deno.test("swap nodes in pairs - recursive", () => {
+test("swap nodes in pairs - recursive", () => {
   assertSwapped(swap.recursive(buildList()));
 });
 
-Deno.test("swap nodes in pairs - iterative", () => {
+test("swap nodes in pairs - iterative", () => {
   assertSwapped(swap.iterative(buildList()));
 });

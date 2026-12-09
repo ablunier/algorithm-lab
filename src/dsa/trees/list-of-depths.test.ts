@@ -1,8 +1,8 @@
-import { assertEquals } from "@std/assert/equals";
+import { expect, test } from "bun:test";
 import { ListOfDepths } from "./list-of-depths.ts";
 import { TreeNode } from "./node.ts";
 
-Deno.test("list of depths", () => {
+test("list of depths", () => {
   const root = new TreeNode<number>(4);
   root.left = new TreeNode<number>(2);
   root.right = new TreeNode<number>(7);
@@ -14,22 +14,18 @@ Deno.test("list of depths", () => {
   const listOfDepths = new ListOfDepths<number>();
   const result = listOfDepths.listOfDepths(root);
 
-  if (result === null) {
-    throw new Error("expected a non-null result");
-  }
+  expect(result?.length).toEqual(3);
 
-  assertEquals(result.length, 3);
+  expect(result?.[0].head?.value.value).toEqual(4);
+  expect(result?.[0].head?.next).toEqual(null);
 
-  assertEquals(result[0].head?.value.value, 4);
-  assertEquals(result[0].head?.next, null);
+  expect(result?.[1].head?.value.value).toEqual(2);
+  expect(result?.[1].head?.next?.value.value).toEqual(7);
+  expect(result?.[1].head?.next?.next).toEqual(null);
 
-  assertEquals(result[1].head?.value.value, 2);
-  assertEquals(result[1].head?.next?.value.value, 7);
-  assertEquals(result[1].head?.next?.next, null);
-
-  assertEquals(result[2].head?.value.value, 1);
-  assertEquals(result[2].head?.next?.value.value, 3);
-  assertEquals(result[2].head?.next?.next?.value.value, 6);
-  assertEquals(result[2].head?.next?.next?.next?.value.value, 9);
-  assertEquals(result[2].head?.next?.next?.next?.next, null);
+  expect(result?.[2].head?.value.value).toEqual(1);
+  expect(result?.[2].head?.next?.value.value).toEqual(3);
+  expect(result?.[2].head?.next?.next?.value.value).toEqual(6);
+  expect(result?.[2].head?.next?.next?.next?.value.value).toEqual(9);
+  expect(result?.[2].head?.next?.next?.next?.next).toEqual(null);
 });

@@ -25,7 +25,10 @@ export class IsUnique {
     return true;
   }
 
-  @variant({ name: "Sort then scan", bigO: { time: "O(n log n)", space: "O(n)" } })
+  @variant({
+    name: "Sort then scan",
+    bigO: { time: "O(n log n)", space: "O(n)" },
+  })
   public static sortThenScan(s: string): boolean {
     const sorted = [...s].sort();
 

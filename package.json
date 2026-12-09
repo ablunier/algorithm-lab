@@ -1,0 +1,18 @@
+{
+  "name": "@ablunier/algorithm-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/main.ts",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@cliffy/command": "npm:@jsr/cliffy__command@^1.0.0-rc.8",
+    "@cliffy/prompt": "npm:@jsr/cliffy__prompt@^1.0.0-rc.8",
+    "@cliffy/table": "npm:@jsr/cliffy__table@^1.0.0-rc.8"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "oxlint": "^1.97.0"
+  }
+}

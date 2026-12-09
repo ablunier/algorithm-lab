@@ -38,14 +38,21 @@ export class TwoSum {
     return null;
   }
 
-  @variant({ name: "Two pointers", bigO: { time: "O(n log n)", space: "O(n)" } })
+  @variant({
+    name: "Two pointers",
+    bigO: { time: "O(n log n)", space: "O(n)" },
+  })
   public static twoPointers(nums: number[], target: number): number[] | null {
     if (!this.hasEnoughElements(nums)) {
       return null;
     }
 
     if (this.isSorted(nums)) {
-      return this.twoPointersSearch(nums, nums.map((_, i) => i), target);
+      return this.twoPointersSearch(
+        nums,
+        nums.map((_, i) => i),
+        target,
+      );
     }
 
     const indexed = nums.map((val, i) => [val, i] as [number, number]);

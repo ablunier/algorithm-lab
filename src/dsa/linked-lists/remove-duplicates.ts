@@ -3,7 +3,10 @@ import { ListNode } from "../node.ts";
 import { variant } from "../../decorators.ts";
 
 export class RemoveDuplicates<T extends Primitive> {
-  @variant({ name: "Without additional memory", bigO: { time: "O(n²)", space: "O(1)" } })
+  @variant({
+    name: "Without additional memory",
+    bigO: { time: "O(n²)", space: "O(1)" },
+  })
   public withoutAdditionalMemory(head: ListNode<T>): void {
     let current = head;
 

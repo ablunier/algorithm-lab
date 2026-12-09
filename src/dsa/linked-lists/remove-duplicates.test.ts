@@ -1,8 +1,8 @@
-import { assertEquals } from "@std/assert";
+import { expect, test } from "bun:test";
 import { RemoveDuplicates } from "./remove-duplicates.ts";
 import { ListNode } from "../node.ts";
 
-Deno.test("remove duplicates - without additional memory", () => {
+test("remove duplicates - without additional memory", () => {
   const removeDuplicates = new RemoveDuplicates<number>();
 
   const head = new ListNode<number>(1);
@@ -14,14 +14,14 @@ Deno.test("remove duplicates - without additional memory", () => {
 
   removeDuplicates.withoutAdditionalMemory(head);
 
-  assertEquals(1, head.value);
-  assertEquals(2, head.next.value);
-  assertEquals(3, head.next.next.value);
-  assertEquals(4, head.next.next.next.value);
-  assertEquals(null, head.next.next.next.next);
+  expect(head.value).toEqual(1);
+  expect(head.next?.value).toEqual(2);
+  expect(head.next?.next?.value).toEqual(3);
+  expect(head.next?.next?.next?.value).toEqual(4);
+  expect(head.next?.next?.next?.next).toBeNull();
 });
 
-Deno.test("remove duplicates - hash set", () => {
+test("remove duplicates - hash set", () => {
   const removeDuplicates = new RemoveDuplicates<number>();
 
   const head = new ListNode<number>(1);
@@ -33,9 +33,9 @@ Deno.test("remove duplicates - hash set", () => {
 
   removeDuplicates.hashSet(head);
 
-  assertEquals(1, head.value);
-  assertEquals(2, head.next.value);
-  assertEquals(3, head.next.next.value);
-  assertEquals(4, head.next.next.next.value);
-  assertEquals(null, head.next.next.next.next);
+  expect(head.value).toEqual(1);
+  expect(head.next?.value).toEqual(2);
+  expect(head.next?.next?.value).toEqual(3);
+  expect(head.next?.next?.next?.value).toEqual(4);
+  expect(head.next?.next?.next?.next).toBeNull();
 });

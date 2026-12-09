@@ -2,8 +2,14 @@ import { ListNode } from "../node.ts";
 import { variant } from "../../decorators.ts";
 
 export class AddTwoNumbers {
-  @variant({ name: "By conversion", bigO: { time: "O(n + m)", space: "O(n + m)" } })
-  public byConversion(list1: ListNode<number>, list2: ListNode<number>): ListNode<number> {
+  @variant({
+    name: "By conversion",
+    bigO: { time: "O(n + m)", space: "O(n + m)" },
+  })
+  public byConversion(
+    list1: ListNode<number>,
+    list2: ListNode<number>,
+  ): ListNode<number> {
     const toNumber = (node: ListNode<number>): number => {
       const digits: number[] = [];
 
@@ -33,8 +39,14 @@ export class AddTwoNumbers {
     return resultList;
   }
 
-  @variant({ name: "With carry", bigO: { time: "O(n + m)", space: "O(n + m)" } })
-  public withCarry(list1: ListNode<number>, list2: ListNode<number>): ListNode<number> {
+  @variant({
+    name: "With carry",
+    bigO: { time: "O(n + m)", space: "O(n + m)" },
+  })
+  public withCarry(
+    list1: ListNode<number>,
+    list2: ListNode<number>,
+  ): ListNode<number> {
     const result = new ListNode<number>(-1);
     let current = result;
     let carry = 0;
