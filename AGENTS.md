@@ -14,7 +14,7 @@ No CI pipeline, no codegen. There are deliberately no `fmt` or `check` scripts: 
 
 ## Architecture
 
-**Entrypoint:** `src/main.ts` — uses `@cliffy/command` + `@cliffy/prompt` for interactive selection.
+**Entrypoint:** `src/main.ts` — `node:util` `parseArgs` for flags, `@inquirer/prompts` for interactive selection.
 
 **Type system (`src/types.ts`):** Branded types encode invariants at the type level:
 
@@ -33,13 +33,13 @@ No CI pipeline, no codegen. There are deliberately no `fmt` or `check` scripts: 
 
 **`Node<T>` (`src/dsa/node.ts`):** Doubly-linked node (has both `prev` and `next`).
 
-**Test convention:** `**/*.test.ts` alongside implementation files, using `bun:test` (`test`, `expect`). Use `node:` APIs, not `Bun.*`, outside tests. Dependencies (`@cliffy/*`) come from JSR via the `@jsr` registry in `.npmrc`.
+**Test convention:** `**/*.test.ts` alongside implementation files, using `bun:test` (`test`, `expect`). Use `node:` APIs, not `Bun.*`, outside tests.
 
 ## Benchmark system
 
 - `src/benchmark/utils.ts` — JIT warmup (10 iterations), then `performance.now()` per iteration, reports min/avg/max
 - `src/benchmark/run.ts` — sizes per category: search 10K–1M, sort 1K–50K, DSA 100–5K
-- `src/benchmark/table.ts` — live-updating table via `@cliffy/table` with ANSI escape clearing
+- `src/benchmark/table.ts` — `formatTable` (pure bordered-table renderer) plus a live-updating renderer using ANSI escape clearing
 
 ## Agent skills
 
