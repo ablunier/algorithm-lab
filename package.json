@@ -1,5 +1,5 @@
 {
-  "name": "algorithm-lab",
+  "name": "@ablunier/algorithm-lab",
   "private": true,
   "type": "module",
   "scripts": {
