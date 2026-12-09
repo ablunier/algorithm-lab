@@ -1,8 +1,8 @@
-import { assertEquals } from "@std/assert/equals";
+import { expect, test } from "bun:test";
 import { SortStack } from "./sort-stack.ts";
 import { Stack } from "./stack.ts";
 
-Deno.test("sort stack", () => {
+test("sort stack", () => {
   const sort = new SortStack<number>();
 
   const stack = new Stack<number>();
@@ -13,8 +13,8 @@ Deno.test("sort stack", () => {
 
   const sortedStack = sort.sort(stack);
 
-  assertEquals(sortedStack.pop(), 1);
-  assertEquals(sortedStack.pop(), 2);
-  assertEquals(sortedStack.pop(), 4);
-  assertEquals(sortedStack.pop(), 5);
+  expect(sortedStack.pop()).toEqual(1);
+  expect(sortedStack.pop()).toEqual(2);
+  expect(sortedStack.pop()).toEqual(4);
+  expect(sortedStack.pop()).toEqual(5);
 });

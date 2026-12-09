@@ -1,59 +1,59 @@
-import { assertEquals, assertThrows } from "@std/assert";
+import { expect, test } from "bun:test";
 import { Queue } from "./queue.ts";
 
-Deno.test("queue - isEmpty returns true on new queue", () => {
+test("queue - isEmpty returns true on new queue", () => {
   const queue = new Queue<number>();
-  assertEquals(queue.isEmpty(), true);
+  expect(queue.isEmpty()).toBe(true);
 });
 
-Deno.test("queue - isEmpty returns false after add", () => {
+test("queue - isEmpty returns false after add", () => {
   const queue = new Queue<number>();
   queue.add(1);
-  assertEquals(queue.isEmpty(), false);
+  expect(queue.isEmpty()).toBe(false);
 });
 
-Deno.test("queue - peek returns first element without removing it", () => {
+test("queue - peek returns first element without removing it", () => {
   const queue = new Queue<number>();
   queue.add(1);
   queue.add(2);
-  assertEquals(queue.peek(), 1);
-  assertEquals(queue.isEmpty(), false);
+  expect(queue.peek()).toEqual(1);
+  expect(queue.isEmpty()).toBe(false);
 });
 
-Deno.test("queue - remove returns elements in FIFO order", () => {
+test("queue - remove returns elements in FIFO order", () => {
   const queue = new Queue<number>();
   queue.add(1);
   queue.add(2);
   queue.add(3);
-  assertEquals(queue.remove(), 1);
-  assertEquals(queue.remove(), 2);
-  assertEquals(queue.remove(), 3);
+  expect(queue.remove()).toEqual(1);
+  expect(queue.remove()).toEqual(2);
+  expect(queue.remove()).toEqual(3);
 });
 
-Deno.test("queue - isEmpty returns true after all elements removed", () => {
+test("queue - isEmpty returns true after all elements removed", () => {
   const queue = new Queue<number>();
   queue.add(1);
   queue.remove();
-  assertEquals(queue.isEmpty(), true);
+  expect(queue.isEmpty()).toBe(true);
 });
 
-Deno.test("queue - remove throws on empty queue", () => {
+test("queue - remove throws on empty queue", () => {
   const queue = new Queue<number>();
-  assertThrows(() => queue.remove(), Error, "Empty queue");
+  expect(() => queue.remove()).toThrow("Empty queue");
 });
 
-Deno.test("queue - peek throws on empty queue", () => {
+test("queue - peek throws on empty queue", () => {
   const queue = new Queue<number>();
-  assertThrows(() => queue.peek(), Error, "Empty queue");
+  expect(() => queue.peek()).toThrow("Empty queue");
 });
 
-Deno.test("queue - add after remove maintains correct order", () => {
+test("queue - add after remove maintains correct order", () => {
   const queue = new Queue<number>();
   queue.add(1);
   queue.add(2);
   queue.remove();
   queue.add(3);
-  assertEquals(queue.remove(), 2);
-  assertEquals(queue.remove(), 3);
-  assertEquals(queue.isEmpty(), true);
+  expect(queue.remove()).toEqual(2);
+  expect(queue.remove()).toEqual(3);
+  expect(queue.isEmpty()).toBe(true);
 });
