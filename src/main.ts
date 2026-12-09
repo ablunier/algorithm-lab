@@ -99,18 +99,24 @@ async function main(): Promise<void> {
   }
 }
 
+let values;
 try {
-  const { values } = parseArgs({
+  ({ values } = parseArgs({
     args: argv.slice(2),
     options: {
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "V" },
     },
     strict: true,
-  });
+  }));
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
+  exit(1);
+}
 
+try {
   if (values.help) {
-    console.log(HELP);
+    console.log(HELP.trimEnd());
   } else if (values.version) {
     console.log(pkg.version);
   } else {
