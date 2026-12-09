@@ -1,8 +1,8 @@
+import { expect, test } from "bun:test";
 import { IsSubTree } from "./is-subtree.ts";
 import { TreeNode } from "./node.ts";
-import { assert, assertFalse } from "@std/assert";
 
-Deno.test("is sub tree", () => {
+test("is sub tree", () => {
   const isSubTree = new IsSubTree<number>();
 
   const first = new TreeNode<number>(4);
@@ -17,9 +17,9 @@ Deno.test("is sub tree", () => {
   second.right = new TreeNode<number>(3);
   second.left.left = new TreeNode<number>(8);
 
-  assert(isSubTree.isSubTree(first, second));
+  expect(isSubTree.isSubTree(first, second)).toBe(true);
 
   second.right.right = new TreeNode<number>(12);
 
-  assertFalse(isSubTree.isSubTree(first, second));
+  expect(isSubTree.isSubTree(first, second)).toBe(false);
 });

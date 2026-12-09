@@ -1,7 +1,7 @@
-import { assertEquals, assertThrows } from "@std/assert";
+import { expect, test } from "bun:test";
 import { BuildOrder } from "./build-order.ts";
 
-Deno.test("build order", () => {
+test("build order", () => {
   const buildOrder = new BuildOrder();
 
   const projects = ["a", "b", "c", "d"];
@@ -14,7 +14,7 @@ Deno.test("build order", () => {
     ["d", "c"],
   ];
 
-  assertEquals(buildOrder.buildOrder(projects, dependencies), [
+  expect(buildOrder.buildOrder(projects, dependencies)).toEqual([
     "a",
     "d",
     "c",
@@ -28,5 +28,5 @@ Deno.test("build order", () => {
     ["d", "a"],
   ];
 
-  assertThrows(() => buildOrder.buildOrder(projects, cycleDependencies));
+  expect(() => buildOrder.buildOrder(projects, cycleDependencies)).toThrow();
 });
