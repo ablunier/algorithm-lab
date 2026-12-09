@@ -12,7 +12,9 @@ test("binary search", () => {
   expect<number | null>(BinarySearch.run(arr, 9, numCmp)).toEqual(4);
   expect<number | null>(BinarySearch.run(arr, 5, numCmp)).toEqual(2);
   expect<number | null>(BinarySearch.run(arr, 4, numCmp)).toEqual(null);
-  expect<number | null>(BinarySearch.run(toSortedArray([], numCmp), 1, numCmp)).toEqual(null);
+  expect<number | null>(
+    BinarySearch.run(toSortedArray([], numCmp), 1, numCmp),
+  ).toEqual(null);
 
   const words = toSortedArray(["apple", "banana", "cherry"], strCmp);
   expect<number | null>(BinarySearch.run(words, "banana", strCmp)).toEqual(1);

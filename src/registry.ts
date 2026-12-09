@@ -120,9 +120,8 @@ const isUniqueProblem: Problem<string, boolean> = {
   category: "arrays-strings-hash-tables",
   generateInput: (size) => {
     // worst-case: all unique characters — algorithms must scan the full string
-    const chars = Array.from(
-      { length: size },
-      (_, i) => String.fromCodePoint(0x0041 + i),
+    const chars = Array.from({ length: size }, (_, i) =>
+      String.fromCodePoint(0x0041 + i),
     );
     for (let i = chars.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -158,9 +157,8 @@ const groupAnagramsProblem: Problem<string[], string[][]> = {
   name: "Group Anagrams",
   category: "arrays-strings-hash-tables",
   generateInput: (size) =>
-    Array.from(
-      { length: size },
-      () => randomLowercaseWord(5 + Math.floor(Math.random() * 4)),
+    Array.from({ length: size }, () =>
+      randomLowercaseWord(5 + Math.floor(Math.random() * 4)),
     ),
   variants: withRuns(
     variantMetas(GroupAnagrams),
@@ -176,9 +174,8 @@ const twoSumProblem: Problem<TwoSumInput, number[] | null> = {
   name: "Two Sum",
   category: "arrays-strings-hash-tables",
   generateInput: (size) => {
-    const nums = Array.from(
-      { length: size },
-      () => Math.floor(Math.random() * 10_000),
+    const nums = Array.from({ length: size }, () =>
+      Math.floor(Math.random() * 10_000),
     );
     const i = Math.floor(size * 0.3);
     const j = Math.floor(size * 0.7);
@@ -197,13 +194,10 @@ const zeroMatrixProblem: Problem<number[][], number[][]> = {
   category: "arrays-strings-hash-tables",
   generateInput: (size) => {
     const k = Math.ceil(Math.sqrt(size));
-    return Array.from(
-      { length: k },
-      () =>
-        Array.from(
-          { length: k },
-          () => (Math.random() < 0.1 ? 0 : Math.floor(Math.random() * 9) + 1),
-        ),
+    return Array.from({ length: k }, () =>
+      Array.from({ length: k }, () =>
+        Math.random() < 0.1 ? 0 : Math.floor(Math.random() * 9) + 1,
+      ),
     );
   },
   variants: withRuns(
@@ -222,9 +216,8 @@ const removeDuplicatesProblem: Problem<number[], void> = {
   name: "Remove Duplicates",
   category: "linked-lists",
   generateInput: (size) =>
-    Array.from(
-      { length: size },
-      () => Math.floor(Math.random() * Math.ceil(size * 0.7)),
+    Array.from({ length: size }, () =>
+      Math.floor(Math.random() * Math.ceil(size * 0.7)),
     ),
   variants: withRuns(
     variantMetas(RemoveDuplicates),
@@ -241,9 +234,8 @@ const nthNodeToLastProblem: Problem<NthNodeInput, ListNode<number> | null> = {
   name: "Nth Node to Last",
   category: "linked-lists",
   generateInput: (size) => ({
-    values: Array.from(
-      { length: size },
-      () => Math.floor(Math.random() * 1_000),
+    values: Array.from({ length: size }, () =>
+      Math.floor(Math.random() * 1_000),
     ),
     n: Math.max(1, Math.floor(size / 3)),
   }),
@@ -267,15 +259,11 @@ const mergeTwoSortedProblem: Problem<
   category: "linked-lists",
   generateInput: (size) => {
     const half = Math.floor(size / 2);
-    const list1Values = Array.from(
-      { length: half },
-      () => Math.floor(Math.random() * 10_000),
-    ).sort(
-      compareNumber,
-    );
-    const list2Values = Array.from(
-      { length: size - half },
-      () => Math.floor(Math.random() * 10_000),
+    const list1Values = Array.from({ length: half }, () =>
+      Math.floor(Math.random() * 10_000),
+    ).sort(compareNumber);
+    const list2Values = Array.from({ length: size - half }, () =>
+      Math.floor(Math.random() * 10_000),
     ).sort(compareNumber);
     return { list1Values, list2Values };
   },
@@ -297,13 +285,11 @@ const addTwoNumbersProblem: Problem<AddTwoNumbersInput, ListNode<number>> = {
   category: "linked-lists",
   generateInput: (size) => {
     const half = Math.floor(size / 2);
-    const list1Values = Array.from(
-      { length: half },
-      () => Math.floor(Math.random() * 10),
+    const list1Values = Array.from({ length: half }, () =>
+      Math.floor(Math.random() * 10),
     );
-    const list2Values = Array.from(
-      { length: size - half },
-      () => Math.floor(Math.random() * 10),
+    const list2Values = Array.from({ length: size - half }, () =>
+      Math.floor(Math.random() * 10),
     );
     return { list1Values, list2Values };
   },

@@ -8,10 +8,7 @@ export interface BenchmarkResult {
   maxMs: number;
 }
 
-export function benchmark(
-  fn: () => void,
-  iterations: number,
-): BenchmarkResult {
+export function benchmark(fn: () => void, iterations: number): BenchmarkResult {
   // brief warmup for JIT optimization
   for (let i = 0; i < 10; i++) {
     fn();

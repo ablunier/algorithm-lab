@@ -2,13 +2,13 @@
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `bun start` | Interactive benchmark CLI |
-| `bun test` | Run all `**/*.test.ts` tests |
+| Command     | What it does                              |
+| ----------- | ----------------------------------------- |
+| `bun start` | Interactive benchmark CLI                 |
+| `bun test`  | Run all `**/*.test.ts` tests              |
 | `bun check` | Type check only (built into Bun, no emit) |
-| `bun fmt` | Format (built into Bun, default style) |
-| `bun lint` | Lint via the `lint` script (oxlint) |
+| `bun fmt`   | Format (built into Bun, default style)    |
+| `bun lint`  | Lint via the `lint` script (oxlint)       |
 
 No CI pipeline, no codegen. There are deliberately no `fmt` or `check` scripts: `bun fmt` runs a `package.json` script named `fmt` instead of the built-in when one exists, and a `check` script would likewise shadow the built-in. Do not add them. The `lint` script exists only because Bun 1.4.5's built-in `bun lint` fails (oven-sh/bun#47358); once fixed, delete the script.
 
@@ -17,6 +17,7 @@ No CI pipeline, no codegen. There are deliberately no `fmt` or `check` scripts: 
 **Entrypoint:** `src/main.ts` — uses `@cliffy/command` + `@cliffy/prompt` for interactive selection.
 
 **Type system (`src/types.ts`):** Branded types encode invariants at the type level:
+
 - `SortedArray<T>` — guaranteed sorted order; `binarySearch` requires it
 - `Index` — validated via `asIndex()`
 - `unsafeCastSortedArray()` / `toSortedArray()` for creating/returning sorted arrays
@@ -26,6 +27,7 @@ No CI pipeline, no codegen. There are deliberately no `fmt` or `check` scripts: 
 **Registry (`src/registry.ts`):** Central file that imports all algorithm classes and assembles `Problem` objects. Adding a new algorithm = create class in `src/dsa/<category>/`, import in `registry.ts`, add to the registry array.
 
 **Algorithms live in `src/dsa/`** organized by category:
+
 - `search/`, `sort/`, `arrays-strings-hash-tables/`, `linked-lists/`, `stacks-queues/`, `trees/`
 - Each class has static methods, one per variant, decorated with `@variant`
 

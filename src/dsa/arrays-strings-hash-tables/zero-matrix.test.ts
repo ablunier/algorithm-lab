@@ -16,7 +16,13 @@ test("zero matrix", () => {
     [9, 0, 4, 0, 9],
   ];
 
-  expect(ZeroMatrix.bruteForce(matrix.map((row) => [...row]))).toEqual(zeroedMatrix);
-  expect(ZeroMatrix.withSets(matrix.map((row) => [...row]))).toEqual(zeroedMatrix);
-  expect(ZeroMatrix.inPlace(matrix.map((row) => [...row]))).toEqual(zeroedMatrix);
+  expect(ZeroMatrix.bruteForce(matrix.map((row) => [...row]))).toEqual(
+    zeroedMatrix,
+  );
+  expect(ZeroMatrix.withSets(matrix.map((row) => [...row]))).toEqual(
+    zeroedMatrix,
+  );
+  expect(ZeroMatrix.inPlace(matrix.map((row) => [...row]))).toEqual(
+    zeroedMatrix,
+  );
 });

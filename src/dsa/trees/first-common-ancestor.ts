@@ -62,7 +62,8 @@ export class FirstCommonAncestor<T> {
       return result;
     }
 
-    result.nodeFound = current == firstNode ||
+    result.nodeFound =
+      current == firstNode ||
       current == secondNode ||
       leftResult.nodeFound ||
       rightResult.nodeFound;

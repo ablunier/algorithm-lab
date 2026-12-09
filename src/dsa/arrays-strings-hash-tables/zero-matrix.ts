@@ -1,7 +1,10 @@
 import { variant } from "../../decorators.ts";
 
 export class ZeroMatrix {
-  @variant({ name: "Brute force", bigO: { time: "O(r·c·(r+c))", space: "O(1)" } })
+  @variant({
+    name: "Brute force",
+    bigO: { time: "O(r·c·(r+c))", space: "O(1)" },
+  })
   public static bruteForce(matrix: number[][]): number[][] {
     const SENTINEL = NaN;
 
