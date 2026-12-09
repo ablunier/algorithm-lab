@@ -1,16 +1,16 @@
-import { assert, assertFalse } from "@std/assert";
+import { expect, test } from "bun:test";
 import { ValidParenthesis } from "./valid-parenthesis.ts";
 
-Deno.test("valid parenthesis", () => {
+test("valid parenthesis", () => {
   const validParenthesis = new ValidParenthesis();
 
-  assert(validParenthesis.isValid("([]){}"));
-  assertFalse(validParenthesis.isValid("({)}"));
-  assertFalse(validParenthesis.isValid("}(){"));
-  assertFalse(validParenthesis.isValid("("));
+  expect(validParenthesis.isValid("([]){}")).toBeTrue();
+  expect(validParenthesis.isValid("({)}")).toBeFalse();
+  expect(validParenthesis.isValid("}(){")).toBeFalse();
+  expect(validParenthesis.isValid("(")).toBeFalse();
 
-  assert(validParenthesis.isValidHashMap("([]){}"));
-  assertFalse(validParenthesis.isValidHashMap("({)}"));
-  assertFalse(validParenthesis.isValidHashMap("}(){"));
-  assertFalse(validParenthesis.isValidHashMap("("));
+  expect(validParenthesis.isValidHashMap("([]){}")).toBeTrue();
+  expect(validParenthesis.isValidHashMap("({)}")).toBeFalse();
+  expect(validParenthesis.isValidHashMap("}(){")).toBeFalse();
+  expect(validParenthesis.isValidHashMap("(")).toBeFalse();
 });

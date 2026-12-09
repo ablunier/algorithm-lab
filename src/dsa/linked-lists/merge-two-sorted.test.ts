@@ -1,8 +1,8 @@
-import { assertEquals } from "@std/assert";
+import { expect, test } from "bun:test";
 import { MergeTwoSorted } from "./merge-two-sorted.ts";
 import { ListNode } from "../node.ts";
 
-Deno.test("merge two sorted lists - brute force", () => {
+test("merge two sorted lists - brute force", () => {
   const mergeTwoSorted = new MergeTwoSorted<number>();
 
   const list1 = new ListNode<number>(1);
@@ -16,16 +16,16 @@ Deno.test("merge two sorted lists - brute force", () => {
 
   const sortedList = mergeTwoSorted.bruteForce(list1, list2);
 
-  assertEquals(sortedList?.value, 1);
-  assertEquals(sortedList?.next?.value, 2);
-  assertEquals(sortedList?.next?.next?.value, 2);
-  assertEquals(sortedList?.next?.next?.next?.value, 3);
-  assertEquals(sortedList?.next?.next?.next?.next?.value, 4);
-  assertEquals(sortedList?.next?.next?.next?.next?.next?.value, 5);
-  assertEquals(sortedList?.next?.next?.next?.next?.next?.next?.value, 6);
+  expect(sortedList?.value).toEqual(1);
+  expect(sortedList?.next?.value).toEqual(2);
+  expect(sortedList?.next?.next?.value).toEqual(2);
+  expect(sortedList?.next?.next?.next?.value).toEqual(3);
+  expect(sortedList?.next?.next?.next?.next?.value).toEqual(4);
+  expect(sortedList?.next?.next?.next?.next?.next?.value).toEqual(5);
+  expect(sortedList?.next?.next?.next?.next?.next?.next?.value).toEqual(6);
 });
 
-Deno.test("merge two sorted lists - two pointer", () => {
+test("merge two sorted lists - two pointer", () => {
   const mergeTwoSorted = new MergeTwoSorted<number>();
 
   const list1 = new ListNode<number>(1);
@@ -39,16 +39,16 @@ Deno.test("merge two sorted lists - two pointer", () => {
 
   const sortedList = mergeTwoSorted.twoPointer(list1, list2);
 
-  assertEquals(sortedList?.value, 1);
-  assertEquals(sortedList?.next?.value, 2);
-  assertEquals(sortedList?.next?.next?.value, 2);
-  assertEquals(sortedList?.next?.next?.next?.value, 3);
-  assertEquals(sortedList?.next?.next?.next?.next?.value, 4);
-  assertEquals(sortedList?.next?.next?.next?.next?.next?.value, 5);
-  assertEquals(sortedList?.next?.next?.next?.next?.next?.next?.value, 6);
+  expect(sortedList?.value).toEqual(1);
+  expect(sortedList?.next?.value).toEqual(2);
+  expect(sortedList?.next?.next?.value).toEqual(2);
+  expect(sortedList?.next?.next?.next?.value).toEqual(3);
+  expect(sortedList?.next?.next?.next?.next?.value).toEqual(4);
+  expect(sortedList?.next?.next?.next?.next?.next?.value).toEqual(5);
+  expect(sortedList?.next?.next?.next?.next?.next?.next?.value).toEqual(6);
 });
 
-Deno.test("merge two sorted lists - strings", () => {
+test("merge two sorted lists - strings", () => {
   const mergeTwoSorted = new MergeTwoSorted<string>();
 
   const list1 = new ListNode<string>("a");
@@ -62,11 +62,11 @@ Deno.test("merge two sorted lists - strings", () => {
 
   const sortedList = mergeTwoSorted.twoPointer(list1, list2);
 
-  assertEquals(sortedList?.value, "a");
-  assertEquals(sortedList?.next?.value, "b");
-  assertEquals(sortedList?.next?.next?.value, "b");
-  assertEquals(sortedList?.next?.next?.next?.value, "c");
-  assertEquals(sortedList?.next?.next?.next?.next?.value, "d");
-  assertEquals(sortedList?.next?.next?.next?.next?.next?.value, "e");
-  assertEquals(sortedList?.next?.next?.next?.next?.next?.next?.value, "f");
+  expect(sortedList?.value).toEqual("a");
+  expect(sortedList?.next?.value).toEqual("b");
+  expect(sortedList?.next?.next?.value).toEqual("b");
+  expect(sortedList?.next?.next?.next?.value).toEqual("c");
+  expect(sortedList?.next?.next?.next?.next?.value).toEqual("d");
+  expect(sortedList?.next?.next?.next?.next?.next?.value).toEqual("e");
+  expect(sortedList?.next?.next?.next?.next?.next?.next?.value).toEqual("f");
 });

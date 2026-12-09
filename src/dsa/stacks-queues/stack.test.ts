@@ -1,70 +1,70 @@
-import { assertEquals, assertThrows } from "@std/assert";
+import { expect, test } from "bun:test";
 import { Stack } from "./stack.ts";
 
-Deno.test("stack - isEmpty returns true on new stack", () => {
+test("stack - isEmpty returns true on new stack", () => {
   const stack = new Stack<number>();
-  assertEquals(stack.isEmpty(), true);
+  expect(stack.isEmpty()).toBe(true);
 });
 
-Deno.test("stack - isEmpty returns false after push", () => {
+test("stack - isEmpty returns false after push", () => {
   const stack = new Stack<number>();
   stack.push(1);
-  assertEquals(stack.isEmpty(), false);
+  expect(stack.isEmpty()).toBe(false);
 });
 
-Deno.test("stack - peek returns top element without removing it", () => {
+test("stack - peek returns top element without removing it", () => {
   const stack = new Stack<number>();
   stack.push(1);
   stack.push(2);
-  assertEquals(stack.peek(), 2);
-  assertEquals(stack.isEmpty(), false);
+  expect(stack.peek()).toEqual(2);
+  expect(stack.isEmpty()).toBe(false);
 });
 
-Deno.test("stack - pop returns elements in LIFO order", () => {
+test("stack - pop returns elements in LIFO order", () => {
   const stack = new Stack<number>();
   stack.push(1);
   stack.push(2);
   stack.push(3);
-  assertEquals(stack.pop(), 3);
-  assertEquals(stack.pop(), 2);
-  assertEquals(stack.pop(), 1);
+  expect(stack.pop()).toEqual(3);
+  expect(stack.pop()).toEqual(2);
+  expect(stack.pop()).toEqual(1);
 });
 
-Deno.test("stack - isEmpty returns true after all elements popped", () => {
+test("stack - isEmpty returns true after all elements popped", () => {
   const stack = new Stack<number>();
   stack.push(1);
   stack.pop();
-  assertEquals(stack.isEmpty(), true);
+  expect(stack.isEmpty()).toBe(true);
 });
 
-Deno.test("stack - pop throws on empty stack", () => {
+test("stack - pop throws on empty stack", () => {
   const stack = new Stack<number>();
-  assertThrows(() => stack.pop(), Error, "Empty stack");
+  expect(() => stack.pop()).toThrow("Empty stack");
 });
 
-Deno.test("stack - peek throws on empty stack", () => {
+test("stack - peek throws on empty stack", () => {
   const stack = new Stack<number>();
-  assertThrows(() => stack.peek(), Error, "Empty stack");
+  expect(() => stack.peek()).toThrow("Empty stack");
 });
 
-Deno.test("stack - push after pop maintains correct order", () => {
+test("stack - push after pop maintains correct order", () => {
   const stack = new Stack<number>();
   stack.push(1);
   stack.push(2);
   stack.pop();
   stack.push(3);
-  assertEquals(stack.pop(), 3);
-  assertEquals(stack.pop(), 1);
-  assertEquals(stack.isEmpty(), true);
+  expect(stack.pop()).toEqual(3);
+  expect(stack.pop()).toEqual(1);
+  expect(stack.isEmpty()).toBe(true);
 });
 
-Deno.test("stack - size returns correct quantity", () => {
+test("stack - size returns correct quantity", () => {
   const stack = new Stack<number>();
 
-  assertEquals(stack.size(), 0);
+  expect(stack.size()).toEqual(0);
   stack.push(1);
   stack.push(2);
-  assertEquals(stack.size(), 2);
+  expect(stack.size()).toEqual(2);
   stack.pop();
-  assertEquals(stack.size(), 1);
+  expect(stack.size()).toEqual(1);
 });
