@@ -1,7 +1,26 @@
 import { stdout } from "node:process";
-import { Table } from "@cliffy/table";
 import type { BenchmarkEntry } from "./run.ts";
 import type { BenchmarkResult } from "./utils.ts";
+
+export function formatTable(header: string[], rows: string[][]): string {
+  const widths = header.map((cell, column) =>
+    Math.max(cell.length, ...rows.map((row) => row[column].length)),
+  );
+
+  const rule = (left: string, middle: string, right: string) =>
+    left + widths.map((w) => "─".repeat(w + 2)).join(middle) + right;
+
+  const line = (cells: string[]) =>
+    "│" + cells.map((c, i) => ` ${c.padEnd(widths[i])} `).join("│") + "│";
+
+  const lines = [rule("┌", "┬", "┐"), line(header)];
+  lines.push(rule("├", "┼", "┤"));
+  for (const row of rows) {
+    lines.push(line(row), rule("├", "┼", "┤"));
+  }
+  lines[lines.length - 1] = rule("└", "┴", "┘");
+  return lines.join("\n");
+}
 
 function formatSize(n: number): string {
   return n >= 1_000_000
@@ -54,11 +73,9 @@ export function createTableRenderer(
       ];
     });
 
-    const table = new Table().header(header).body(rows).border();
-
     const bold = (s: string) => `\x1b[1m${s}\x1b[0m`;
     const heading = `\n${bold(title)}\n${bold("─".repeat(title.length))}`;
-    const output = `${heading}\n${table.toString()}`;
+    const output = `${heading}\n${formatTable(header, rows)}`;
     lastLineCount = output.split("\n").length;
 
     console.log(output);
