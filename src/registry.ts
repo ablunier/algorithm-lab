@@ -368,7 +368,7 @@ const invertBinaryTreeProblem: Problem<TreeInput, TreeNode<number> | null> = {
   ),
 };
 
-// deno-lint-ignore no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const registry: Problem<any, any>[] = [
   searchProblem,
   sortProblem,

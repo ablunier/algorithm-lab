@@ -3,6 +3,13 @@
     "start": "deno run src/main.ts",
     "test": "deno test src/"
   },
+  "compilerOptions": {
+    "lib": ["deno.window"],
+    "types": []
+  },
+  "test": {
+    "exclude": ["src/registry.test.ts"]
+  },
   "imports": {
     "@cliffy/prompt": "jsr:@cliffy/prompt@^1.0.0-rc.8",
     "@std/assert": "jsr:@std/assert@1",

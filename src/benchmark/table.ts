@@ -1,3 +1,4 @@
+import { stdout } from "node:process";
 import { Table } from "@cliffy/table";
 import type { BenchmarkEntry } from "./run.ts";
 import type { BenchmarkResult } from "./utils.ts";
@@ -25,8 +26,6 @@ export function createTableRenderer(
   const results = new Map<string, Map<number, BenchmarkResult>>();
   let lastLineCount = 0;
 
-  const encoder = new TextEncoder();
-
   function update(entry: BenchmarkEntry): void {
     let row = results.get(entry.algorithm);
     if (!row) {
@@ -39,9 +38,7 @@ export function createTableRenderer(
   function render(): void {
     // clear previous table output
     if (lastLineCount > 0) {
-      Deno.stdout.writeSync(
-        encoder.encode(`\x1b[${lastLineCount}A\x1b[J`),
-      );
+      stdout.write(`\x1b[${lastLineCount}A\x1b[J`);
     }
 
     const header = ["Algorithm", ...sizes.map(formatSize)];
