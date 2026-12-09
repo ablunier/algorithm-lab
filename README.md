@@ -1,13 +1,17 @@
 # Algorithm Lab
 
-A Deno + TypeScript playground for exploring algorithmic complexity, performance
+A Bun + TypeScript playground for exploring algorithmic complexity, performance
 characteristics, and type-safe API design.
 
 ## Getting started
 
 ```sh
-deno task start   # interactive benchmark selector
-deno task test    # run unit tests
+bun install       # install dependencies
+bun start         # interactive benchmark selector
+bun test          # run unit tests
+bun check         # type check
+bun fmt           # format
+bun lint          # lint
 ```
 
 An interactive CLI lets you select which algorithms to benchmark, set iteration
