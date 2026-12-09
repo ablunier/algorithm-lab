@@ -1,8 +1,8 @@
-import { assertEquals } from "@std/assert/equals";
+import { expect, test } from "bun:test";
 import { MaximumDepth } from "./maximum-depth.ts";
 import { TreeNode } from "./node.ts";
 
-Deno.test("maximum depth — recursive", () => {
+test("maximum depth — recursive", () => {
   const maxDepth = new MaximumDepth<number>();
 
   const root = new TreeNode<number>(4);
@@ -11,13 +11,13 @@ Deno.test("maximum depth — recursive", () => {
   root.left.left = new TreeNode<number>(1);
   root.left.right = new TreeNode<number>(3);
 
-  assertEquals(maxDepth.maxDepth(root), 3);
+  expect(maxDepth.maxDepth(root)).toEqual(3);
 
   root.left.left.left = new TreeNode<number>(8);
-  assertEquals(maxDepth.maxDepth(root), 4);
+  expect(maxDepth.maxDepth(root)).toEqual(4);
 });
 
-Deno.test("maximum depth — iterative", () => {
+test("maximum depth — iterative", () => {
   const maxDepth = new MaximumDepth<number>();
 
   const root = new TreeNode<number>(4);
@@ -26,8 +26,8 @@ Deno.test("maximum depth — iterative", () => {
   root.left.left = new TreeNode<number>(1);
   root.left.right = new TreeNode<number>(3);
 
-  assertEquals(maxDepth.maxDepthIterative(root), 3);
+  expect(maxDepth.maxDepthIterative(root)).toEqual(3);
 
   root.left.left.left = new TreeNode<number>(8);
-  assertEquals(maxDepth.maxDepthIterative(root), 4);
+  expect(maxDepth.maxDepthIterative(root)).toEqual(4);
 });

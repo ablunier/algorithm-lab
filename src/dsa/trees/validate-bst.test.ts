@@ -1,8 +1,8 @@
+import { expect, test } from "bun:test";
 import { TreeNode } from "./node.ts";
 import { ValidateBST } from "./validate-bst.ts";
-import { assert, assertFalse } from "@std/assert";
 
-Deno.test("validate BST", () => {
+test("validate BST", () => {
   const validateBST = new ValidateBST<number>();
 
   const root = new TreeNode<number>(4);
@@ -12,10 +12,10 @@ Deno.test("validate BST", () => {
   root.left.right = new TreeNode<number>(3);
   root.left.left.left = new TreeNode<number>(8);
 
-  assertFalse(validateBST.isValidBST(root));
+  expect(validateBST.isValidBST(root)).toBe(false);
 
   root.left.value = 2;
   root.left.left.left = null;
 
-  assert(validateBST.isValidBST(root));
+  expect(validateBST.isValidBST(root)).toBe(true);
 });
